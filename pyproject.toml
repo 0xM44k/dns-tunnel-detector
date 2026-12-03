@@ -1,0 +1,13 @@
+[project]
+name = "dns-tunnel"
+version = "1.0.0"
+description = "DNS tunneling detector for PCAP replay, including Scapy."
+requires-python = ">=3.11"
+
+authors = [{ name = "Maak" }]
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

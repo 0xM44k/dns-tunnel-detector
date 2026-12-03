@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "source": "CIC-Bell-DNS-EXF-2021.csv",
+  "rows": 16000,
+  "train_rows": 9600,
+  "calibration_rows": 3200,
+  "test_rows": 3200,
+  "features": [
+    "FQDN_count",
+    "subdomain_length",
+    "numeric",
+    "special",
+    "labels_max",
+    "entropy",
+    "rr_name_length",
+    "rr_name_entropy"
+  ],
+  "threshold": 0.8743869165811154,
+  "calibration": {
+    "tp": 579,
+    "tn": 1547,
+    "fp": 80,
+    "fn": 994,
+    "support": 3200,
+    "precision": 0.8786039453717754,
+    "recall": 0.3680864589955499,
+    "f1": 0.5188172043010753,
+    "fpr": 0.049170251997541485,
+    "selection_fpr": 0.049170251997541485
+  },
+  "test": {
+    "tp": 578,
+    "tn": 1507,
+    "fp": 65,
+    "fn": 1050,
+    "support": 3200,
+    "precision": 0.8989113530326595,
+    "recall": 0.35503685503685506,
+    "f1": 0.5090268604139145,
+    "fpr": 0.041348600508905854
+  },
+  "note": "Threshold chosen on the calibration slice only. The published CSV has no timestamp, so the split is a seeded shuffle.",
+  "source_url": "https://zenodo.org/records/18139853",
+  "paper": "https://dl.acm.org/doi/10.1145/3507509.3507520"
+}
