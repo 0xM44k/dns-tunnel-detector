@@ -65,7 +65,7 @@ DEFAULTS: dict[str, Any] = {
         "rare_fraction": 0.5,
         "min_type_queries": 5,
         "allow_suffixes": ["windowsupdate.com", "microsoft.com"],
-        "multi_suffixes": ["co.uk", "com.au"],
+        "multi_suffixes": ["co.uk", "com.au", "co.jp", "com.br", "co.za", "co.in"],
     },
 }
 
@@ -141,6 +141,8 @@ def _semantics(config: dict[str, Any]) -> None:
         raise ConfigError("max_block_seconds must be between 1 and 3600")
     if not isinstance(config["live_capture"], bool):
         raise ConfigError("live_capture must be a boolean")
+    if config["live_capture"]:
+        raise ConfigError("live_capture is not available in this build; pass a pcap")
     for item in config["allowlist"]:
         parse_network(item)
     triage = config["triage"]
